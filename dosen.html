@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Dosen</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #f3f4f6;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen">
+    <header class="bg-orange-500 text-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Data Dosen</h1>
+          <p class="text-orange-100 mt-1">Menampilkan daftar dosen yang tersedia di sistem.</p>
+        </div>
+        <nav class="flex flex-wrap items-center gap-3 text-sm font-medium">
+          <a href="dashboard.html" class="px-4 py-2 rounded-xl bg-white text-orange-600 hover:bg-orange-100 transition">Dashboard</a>
+          <a href="mahasiswa.html" class="px-4 py-2 rounded-xl border border-white/70 bg-white/10 hover:bg-white transition">Mahasiswa</a>
+          <a href="login.html" class="px-4 py-2 rounded-xl border border-white/70 hover:bg-orange-600/80 transition">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-8">
+      <section class="grid gap-6 sm:grid-cols-3">
+        <div class="glass rounded-3xl p-6 shadow-sm">
+          <p class="text-sm text-gray-500">Total Dosen</p>
+          <h2 id="totalDosen" class="mt-4 text-3xl font-semibold text-gray-900">0</h2>
+        </div>
+        <div class="glass rounded-3xl p-6 shadow-sm">
+          <p class="text-sm text-gray-500">Fakultas</p>
+          <h2 class="mt-4 text-3xl font-semibold text-gray-900">5</h2>
+        </div>
+        <div class="glass rounded-3xl p-6 shadow-sm">
+          <p class="text-sm text-gray-500">Kontak Tersedia</p>
+          <h2 class="mt-4 text-3xl font-semibold text-gray-900">Ya</h2>
+        </div>
+      </section>
+
+      <section class="glass rounded-[32px] bg-white p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-gray-900">Tabel Data Dosen</h2>
+            <p class="text-gray-500 mt-1">Lihat nama, jabatan, dan email dosen.</p>
+          </div>
+          <a href="mahasiswa.html" class="inline-flex items-center justify-center rounded-3xl bg-orange-500 px-5 py-3 text-white hover:bg-orange-600 transition">Lihat Mahasiswa</a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 text-left">
+            <thead class="bg-orange-50 text-gray-700">
+              <tr>
+                <th class="px-5 py-4 text-sm font-semibold">No</th>
+                <th class="px-5 py-4 text-sm font-semibold">Nama</th>
+                <th class="px-5 py-4 text-sm font-semibold">Jabatan</th>
+                <th class="px-5 py-4 text-sm font-semibold">Email</th>
+              </tr>
+            </thead>
+            <tbody id="dosenTable" class="divide-y divide-gray-100 bg-white"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const dosenData = [
+      { nama: 'Dr. Anita Wijaya', jabatan: 'Dosen Tetap', email: 'anita.wijaya@univ.ac.id' },
+      { nama: 'Budi Santoso, M.Kom', jabatan: 'Dosen Tetap', email: 'budi.santoso@univ.ac.id' },
+      { nama: 'Sri Lestari, S.T., M.T.', jabatan: 'Dosen Luar Biasa', email: 'sri.lestari@univ.ac.id' },
+      { nama: 'Andi Setiawan, M.Pd.', jabatan: 'Dosen Tetap', email: 'andi.setiawan@univ.ac.id' },
+      { nama: 'Rina Marlina, M.Kom', jabatan: 'Dosen Tetap', email: 'rina.marlina@univ.ac.id' },
+    ];
+
+    const dosenTable = document.getElementById('dosenTable');
+    const totalDosen = document.getElementById('totalDosen');
+
+    function renderDosen() {
+      dosenTable.innerHTML = '';
+      dosenData.forEach((dosen, index) => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-orange-50';
+        row.innerHTML = `
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${index + 1}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${dosen.nama}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${dosen.jabatan}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${dosen.email}</td>
+        `;
+        dosenTable.appendChild(row);
+      });
+      totalDosen.textContent = dosenData.length;
+    }
+
+    renderDosen();
+  </script>
+</body>
+</html>
