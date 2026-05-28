@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LMS Dashboard</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      background: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .hero-bg{
+      background:
+        radial-gradient(circle at top right, rgba(255,115,0,0.15), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(59,130,246,0.12), transparent 25%);
+    }
+
+    .search-shadow{
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .card-hover{
+      transition: 0.3s ease;
+    }
+
+    .card-hover:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- UPPER BAR -->
+  <div class="w-full bg-orange-500 text-white text-sm py-2 px-6 flex justify-between items-center">
+    <p>📚 Welcome to LMS Dashboard</p>
+
+    <div class="flex gap-5">
+      <a href="#" class="hover:text-orange-200 transition">Help</a>
+      <a href="#" class="hover:text-orange-200 transition">Contact</a>
+      <a href="login.html" class="hover:text-orange-200 transition">Login</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-sm px-6 lg:px-16 py-5 flex justify-between items-center">
+    
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center text-white font-bold text-xl">
+        L
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">
+        LMS
+      </h1>
+    </div>
+
+    <ul class="hidden md:flex gap-10 font-medium text-gray-700">
+      <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+      <li><a href="#" class="hover:text-orange-500 transition">Courses</a></li>
+      <li><a href="#" class="hover:text-orange-500 transition">Mentor</a></li>
+      <li><a href="#" class="hover:text-orange-500 transition">About</a></li>
+    </ul>
+
+    <button class="bg-orange-500 hover:bg-orange-600 transition text-white px-5 py-2 rounded-xl">
+      Get Started
+    </button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-bg min-h-screen flex items-center px-6 lg:px-16 py-20">
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+
+      <!-- LEFT -->
+      <div>
+
+        <h1 class="text-5xl lg:text-6xl font-bold leading-tight text-gray-800">
+          Learning <br>
+          Management <br>
+          Systems LMS <br>
+          <span class="text-orange-500">Terbaik</span>
+        </h1>
+
+        <p class="text-gray-500 mt-6 text-lg leading-relaxed max-w-xl">
+          Study any topic, anytime, explore thousands of courses
+          for the lowest price ever!
+        </p>
+
+        <!-- SEARCH -->
+        <div class="mt-10 bg-white rounded-2xl p-3 flex items-center search-shadow max-w-xl">
+
+          <input 
+            type="text"
+            placeholder="What do you want to learn?"
+            class="flex-1 outline-none px-4 text-gray-700"
+          >
+
+          <button class="bg-orange-500 hover:bg-orange-600 transition text-white px-6 py-3 rounded-xl font-medium">
+            Search 🔍
+          </button>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="flex gap-10 mt-12 flex-wrap">
+
+          <div>
+            <h2 class="text-3xl font-bold text-gray-800">10K+</h2>
+            <p class="text-gray-500">Online Courses</p>
+          </div>
+
+          <div>
+            <h2 class="text-3xl font-bold text-gray-800">5K+</h2>
+            <p class="text-gray-500">Students</p>
+          </div>
+
+          <div>
+            <h2 class="text-3xl font-bold text-gray-800">250+</h2>
+            <p class="text-gray-500">Expert Mentor</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="flex justify-center relative">
+
+        <!-- BACKGROUND CIRCLE -->
+        <div class="absolute w-[420px] h-[420px] bg-orange-100 rounded-full blur-3xl opacity-60"></div>
+
+        <img 
+          src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+          alt="LMS Illustration"
+          class="relative w-full max-w-lg drop-shadow-2xl"
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURE SECTION -->
+  <section class="px-6 lg:px-16 py-20 bg-white">
+
+    <div class="text-center mb-14">
+      <h2 class="text-4xl font-bold text-gray-800">
+        Why Choose Us?
+      </h2>
+
+      <p class="text-gray-500 mt-4">
+        Learn faster with our modern and interactive LMS platform
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- CARD -->
+      <div class="bg-white p-8 rounded-3xl shadow-md card-hover border">
+        <div class="text-5xl mb-5">📖</div>
+
+        <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+          Best Courses
+        </h3>
+
+        <p class="text-gray-500">
+          Access premium learning materials from expert instructors worldwide.
+        </p>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl shadow-md card-hover border">
+        <div class="text-5xl mb-5">🎯</div>
+
+        <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+          Easy Learning
+        </h3>
+
+        <p class="text-gray-500">
+          Interactive and beginner-friendly platform for all learners.
+        </p>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl shadow-md card-hover border">
+        <div class="text-5xl mb-5">🏆</div>
+
+        <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+          Certification
+        </h3>
+
+        <p class="text-gray-500">
+          Get official certificates after completing your courses.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white px-6 lg:px-16 py-14">
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- LOGO -->
+      <div>
+        <h2 class="text-3xl font-bold text-orange-400">
+          LMS
+        </h2>
+
+        <p class="text-gray-400 mt-4 leading-relaxed">
+          Modern Learning Management System platform
+          for students around the world.
+        </p>
+      </div>
+
+      <!-- LINKS -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4">Company</h3>
+
+        <ul class="space-y-3 text-gray-400">
+          <li><a href="#" class="hover:text-orange-400">About Us</a></li>
+          <li><a href="#" class="hover:text-orange-400">Careers</a></li>
+          <li><a href="#" class="hover:text-orange-400">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- SUPPORT -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4">Support</h3>
+
+        <ul class="space-y-3 text-gray-400">
+          <li><a href="#" class="hover:text-orange-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-orange-400">FAQ</a></li>
+          <li><a href="#" class="hover:text-orange-400">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- SOCIAL -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4">Follow Us</h3>
+
+        <div class="flex gap-4 text-2xl">
+          <a href="#" class="hover:text-orange-400">🌐</a>
+          <a href="#" class="hover:text-orange-400">📸</a>
+          <a href="#" class="hover:text-orange-400">🎥</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+      © 2026 LMS. All Rights Reserved.
+    </div>
+
+  </footer>
+
+</body>
+</html>

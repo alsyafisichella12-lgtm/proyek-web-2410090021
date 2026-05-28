@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login LMS</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #fbf0e6 0%, #ffffff 45%, #f7f8fc 100%);
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="grid lg:grid-cols-2 gap-12 max-w-6xl w-full">
+      <div class="flex flex-col justify-center gap-6">
+        <div class="inline-flex items-center gap-3 bg-orange-50 text-orange-600 px-4 py-2 rounded-full font-medium w-fit">
+          <span class="text-lg">🔐</span>
+          Login to LMS
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-bold text-gray-900">Selamat datang kembali!</h1>
+        <p class="text-gray-500 text-lg leading-relaxed max-w-xl">
+          Masuk untuk melanjutkan ke dashboard, melihat kursus, dan mengakses fitur belajar terbaik kami.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="p-6 rounded-3xl glass shadow-sm">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Belajar Online</h3>
+            <p class="text-gray-500">Akses kelas interaktif, materi video, dan sertifikat digital.</p>
+          </div>
+          <div class="p-6 rounded-3xl glass shadow-sm">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Dukungan 24/7</h3>
+            <p class="text-gray-500">Tim support kami siap membantu kapan saja Anda butuhkan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[32px] shadow-2xl p-10 sm:p-12">
+        <div class="mb-8">
+          <p class="text-sm text-gray-500">Sudah punya akun? Masuk sekarang untuk melanjutkan.</p>
+          <h2 class="text-3xl font-bold text-gray-900 mt-3">Login</h2>
+        </div>
+
+        <form class="space-y-6" action="#" method="post">
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Email</span>
+            <input type="email" name="email" required placeholder="email@domain.com" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Kata Sandi</span>
+            <input type="password" name="password" required placeholder="Masukkan kata sandi" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 text-gray-800 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+
+          <div class="flex items-center justify-between text-sm text-gray-600">
+            <label class="inline-flex items-center gap-2">
+              <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500" />
+              Ingat saya
+            </label>
+            <a href="#" class="text-orange-500 font-medium hover:text-orange-600">Lupa kata sandi?</a>
+          </div>
+
+          <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-3xl px-6 py-4 transition">
+            Masuk Sekarang
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-8">
+          Belum punya akun? <a href="dashboard.html" class="text-orange-500 font-semibold hover:text-orange-600">Kembali ke beranda</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
