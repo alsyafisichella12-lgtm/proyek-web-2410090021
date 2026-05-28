@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Mahasiswa</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #f3f4f6;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen">
+    <header class="bg-orange-500 text-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Data Mahasiswa</h1>
+          <p class="text-orange-100 mt-1">Kelola daftar mahasiswa, tambah, update, dan kontrol data.</p>
+        </div>
+        <nav class="flex flex-wrap items-center gap-3 text-sm font-medium">
+          <a href="dashboard.html" class="px-4 py-2 rounded-xl bg-white text-orange-600 hover:bg-orange-100 transition">Dashboard</a>
+          <a href="login.html" class="px-4 py-2 rounded-xl border border-orange-200 hover:bg-orange-100 transition">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 grid gap-10 lg:grid-cols-[1.4fr_0.9fr]">
+      <section class="space-y-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <article class="glass rounded-3xl px-6 py-7 shadow-sm">
+            <p class="text-sm text-gray-500">Total Mahasiswa</p>
+            <h2 id="count-total" class="mt-4 text-3xl font-semibold text-gray-900">0</h2>
+          </article>
+          <article class="glass rounded-3xl px-6 py-7 shadow-sm">
+            <p class="text-sm text-gray-500">Prodi Aktif</p>
+            <h2 id="count-prodi" class="mt-4 text-3xl font-semibold text-gray-900">3</h2>
+          </article>
+          <article class="glass rounded-3xl px-6 py-7 shadow-sm">
+            <p class="text-sm text-gray-500">Mahasiswa Diperbarui</p>
+            <h2 id="count-updated" class="mt-4 text-3xl font-semibold text-gray-900">0</h2>
+          </article>
+        </div>
+
+        <div class="glass rounded-[32px] shadow-sm p-6">
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Tabel Data Mahasiswa</h2>
+              <p class="text-gray-500 mt-1">Klik tombol edit untuk memindahkan data ke form update.</p>
+            </div>
+            <button id="refreshBtn" class="rounded-3xl bg-orange-500 px-5 py-3 text-white hover:bg-orange-600 transition">Refresh</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left divide-y divide-gray-200">
+              <thead class="bg-orange-50 text-gray-700">
+                <tr>
+                  <th class="px-5 py-3 text-sm font-semibold">NIM</th>
+                  <th class="px-5 py-3 text-sm font-semibold">Nama</th>
+                  <th class="px-5 py-3 text-sm font-semibold">Prodi</th>
+                  <th class="px-5 py-3 text-sm font-semibold">Email</th>
+                  <th class="px-5 py-3 text-sm font-semibold">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="mahasiswaTable" class="divide-y divide-gray-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="space-y-8">
+        <div class="glass rounded-[32px] shadow-sm p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Form Tambah Mahasiswa</h2>
+          <form id="addForm" class="space-y-4">
+            <label class="block text-sm text-gray-700">
+              NIM
+              <input id="addNim" type="text" required placeholder="Contoh: 210123456" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Nama
+              <input id="addNama" type="text" required placeholder="Nama lengkap" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Program Studi
+              <input id="addProdi" type="text" required placeholder="Contoh: Informatika" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Email
+              <input id="addEmail" type="email" required placeholder="email@domain.com" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <button type="submit" class="w-full rounded-3xl bg-orange-500 px-5 py-3 text-white font-semibold hover:bg-orange-600 transition">Tambah Data</button>
+          </form>
+        </div>
+
+        <div class="glass rounded-[32px] shadow-sm p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Form Update Mahasiswa</h2>
+          <form id="updateForm" class="space-y-4">
+            <input id="updateIndex" type="hidden" />
+
+            <label class="block text-sm text-gray-700">
+              NIM
+              <input id="updateNim" type="text" required placeholder="210123456" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Nama
+              <input id="updateNama" type="text" required placeholder="Nama lengkap" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Program Studi
+              <input id="updateProdi" type="text" required placeholder="Informatika" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <label class="block text-sm text-gray-700">
+              Email
+              <input id="updateEmail" type="email" required placeholder="email@domain.com" class="mt-2 w-full rounded-3xl border border-gray-200 px-4 py-3 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            </label>
+
+            <div class="flex gap-3">
+              <button type="submit" class="flex-1 rounded-3xl bg-blue-600 px-5 py-3 text-white font-semibold hover:bg-blue-700 transition">Simpan Update</button>
+              <button type="button" id="resetUpdate" class="flex-1 rounded-3xl border border-gray-300 px-5 py-3 text-gray-700 hover:bg-gray-100 transition">Batal</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const mahasiswaData = [
+      { nim: '2101001', nama: 'Alya Putri', prodi: 'Informatika', email: 'alya@example.com' },
+      { nim: '2101002', nama: 'Rizky Ramadhan', prodi: 'Sistem Informasi', email: 'rizky@example.com' },
+      { nim: '2101003', nama: 'Nia Saraswati', prodi: 'Teknik Komputer', email: 'nia@example.com' },
+    ];
+
+    const mahasiswaTable = document.getElementById('mahasiswaTable');
+    const countTotal = document.getElementById('count-total');
+    const countUpdated = document.getElementById('count-updated');
+    const addForm = document.getElementById('addForm');
+    const updateForm = document.getElementById('updateForm');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const resetUpdate = document.getElementById('resetUpdate');
+
+    const fields = {
+      addNim: document.getElementById('addNim'),
+      addNama: document.getElementById('addNama'),
+      addProdi: document.getElementById('addProdi'),
+      addEmail: document.getElementById('addEmail'),
+      updateIndex: document.getElementById('updateIndex'),
+      updateNim: document.getElementById('updateNim'),
+      updateNama: document.getElementById('updateNama'),
+      updateProdi: document.getElementById('updateProdi'),
+      updateEmail: document.getElementById('updateEmail'),
+    };
+
+    function renderTable() {
+      mahasiswaTable.innerHTML = '';
+      mahasiswaData.forEach((mhs, index) => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-orange-50';
+        row.innerHTML = `
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${mhs.nim}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${mhs.nama}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${mhs.prodi}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-700">${mhs.email}</td>
+          <td class="px-5 py-4 whitespace-nowrap text-sm font-medium flex gap-2">
+            <button onclick="selectMahasiswa(${index})" class="rounded-full bg-blue-500 px-3 py-2 text-white hover:bg-blue-600 transition">Edit</button>
+            <button onclick="deleteMahasiswa(${index})" class="rounded-full bg-red-500 px-3 py-2 text-white hover:bg-red-600 transition">Hapus</button>
+          </td>
+        `;
+        mahasiswaTable.appendChild(row);
+      });
+      countTotal.textContent = mahasiswaData.length;
+    }
+
+    function selectMahasiswa(index) {
+      const mhs = mahasiswaData[index];
+      fields.updateIndex.value = index;
+      fields.updateNim.value = mhs.nim;
+      fields.updateNama.value = mhs.nama;
+      fields.updateProdi.value = mhs.prodi;
+      fields.updateEmail.value = mhs.email;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function deleteMahasiswa(index) {
+      if (!confirm('Hapus data mahasiswa ini?')) return;
+      mahasiswaData.splice(index, 1);
+      renderTable();
+    }
+
+    addForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      mahasiswaData.push({
+        nim: fields.addNim.value.trim(),
+        nama: fields.addNama.value.trim(),
+        prodi: fields.addProdi.value.trim(),
+        email: fields.addEmail.value.trim(),
+      });
+      addForm.reset();
+      renderTable();
+      alert('Mahasiswa berhasil ditambahkan.');
+    });
+
+    updateForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const index = Number(fields.updateIndex.value);
+      if (Number.isNaN(index) || index < 0 || index >= mahasiswaData.length) {
+        alert('Pilih data mahasiswa terlebih dahulu.');
+        return;
+      }
+      mahasiswaData[index] = {
+        nim: fields.updateNim.value.trim(),
+        nama: fields.updateNama.value.trim(),
+        prodi: fields.updateProdi.value.trim(),
+        email: fields.updateEmail.value.trim(),
+      };
+      renderTable();
+      updateForm.reset();
+      countUpdated.textContent = Number(countUpdated.textContent) + 1;
+      alert('Data mahasiswa berhasil diperbarui.');
+    });
+
+    resetUpdate.addEventListener('click', function () {
+      updateForm.reset();
+      fields.updateIndex.value = '';
+    });
+
+    refreshBtn.addEventListener('click', renderTable);
+
+    renderTable();
+  </script>
+</body>
+</html>
